@@ -254,6 +254,22 @@ details > summary::-webkit-details-marker { display: none; }
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: translateY(8px); } }
 
+/* --- Ouverture animée : le logo se dessine par-dessus l'appli (js/intro.js) --------- */
+#intro { position: fixed; inset: 0; z-index: 400; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent; animation: intro-secours 0.3s 10s forwards; }
+#intro .i-paper { position: absolute; inset: 0; background: var(--page); }
+#intro svg { position: absolute; color: var(--ink); }
+#intro svg circle { fill: none; stroke: currentColor; }
+#intro .i-seal { position: absolute; background: var(--seal); color: var(--on-seal); font-family: var(--serif); font-weight: 600; text-align: center; opacity: 0; transform: rotate(4deg); }
+#intro .i-word { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; opacity: 0; }
+#intro .i-tag { position: absolute; left: 0; right: 0; text-align: center; line-height: 1.3; color: var(--ink-2); opacity: 0; }
+/* si le script de l'ouverture ne tournait pas, le voile se lève tout seul */
+@keyframes intro-secours { to { opacity: 0; visibility: hidden; } }
+/* pendant l'ouverture, le cercle et le sceau de l'écran Jour attendent : ce sont ceux du logo qui viennent s'y poser */
+html.intro-on .enso svg, html.intro-on .day-hero .hanko { visibility: hidden; }
+html.intro-land .enso svg, html.intro-land .day-hero .hanko { animation: intro-arrive 0.16s ease both; }
+@keyframes intro-arrive { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+
 /* --- Démarrage et accueil --------------------------------------------------------- */
 .splash { height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 var(--pad); gap: 16px; }
 .brand { font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: 1; letter-spacing: -0.01em; }

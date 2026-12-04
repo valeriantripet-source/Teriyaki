@@ -59,6 +59,7 @@ manifest.webmanifest  nom, couleurs et icônes pour l'écran d'accueil du télé
 icons/              l'icône de l'appli dans toutes ses tailles
 app.css             tout le style (couleurs, polices et choix des chiffres en tête de fichier)
 fonts/              les polices embarquées et leurs licences
+js/intro.js         l'ouverture animée du lancement (cinq secondes, se passe d'un toucher)
 js/00-util.js       outils communs, icônes, nombres, dates
 js/10-data.js       familles, aliments de base, recettes, collations, médailles
 js/20-store.js      enregistrement des données (Claude ou navigateur)
