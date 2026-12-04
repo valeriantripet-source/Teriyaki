@@ -28,6 +28,13 @@ Le code repère tout seul où il tourne (`T.inClaude()` dans `js/00-util.js`) et
 
 Hors de Claude, les données vivent uniquement dans le navigateur : vider ses données de navigation les efface. L'export des Réglages sert de sauvegarde.
 
+## Mettre l'appli sur l'écran d'accueil
+
+- **iPhone** : ouvrir l'adresse dans Safari, bouton Partager, « Sur l'écran d'accueil ».
+- **Android** : ouvrir l'adresse dans Chrome, menu ⋮, « Ajouter à l'écran d'accueil ».
+
+L'appli s'ouvre alors dans sa propre fenêtre, avec son icône. Les données d'une appli ajoutée à l'écran d'accueil peuvent être rangées à part de celles du navigateur : mieux vaut toujours l'ouvrir de la même façon.
+
 ## Lancer en local
 
 L'appli est faite de fichiers statiques. N'importe quel petit serveur web suffit :
@@ -48,6 +55,8 @@ JavaScript simple, sans étape de construction ni dépendance.
 
 ```
 index.html          la page
+manifest.webmanifest  nom, couleurs et icônes pour l'écran d'accueil du téléphone
+icons/              l'icône de l'appli dans toutes ses tailles
 app.css             tout le style (couleurs, polices et choix des chiffres en tête de fichier)
 fonts/              les polices embarquées et leurs licences
 js/00-util.js       outils communs, icônes, nombres, dates
