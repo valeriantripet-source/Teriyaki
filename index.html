@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teriyaki</title>
+<meta name="description" content="Compter ses calories sans y passer la soirée : scan d'étiquettes, meal prep et suivi du jour.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <div class="splash">
+    <div class="hanko" aria-hidden="true">T</div>
+    <div class="brand">Teriyaki</div>
+    <div class="rowx muted"><span class="spinner"></span>Chargement de tes données</div>
+  </div>
+</div>
+<noscript><p style="padding:24px">Teriyaki a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="js/00-util.js"></script>
+<script src="js/10-data.js"></script>
+<script src="js/20-store.js"></script>
+<script src="js/30-logic.js"></script>
+<script src="js/40-ui.js"></script>
+<script src="js/50-jour.js"></script>
+<script src="js/51-aliments.js"></script>
+<script src="js/52-plan.js"></script>
+<script src="js/53-reste.js"></script>
+<script src="js/90-main.js"></script>
+</body>
+</html>
