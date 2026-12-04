@@ -94,12 +94,12 @@
     }
     if (base.length) {
       out.push(h("div.group-h", "Valeurs moyennes", h("span.badge", String(base.length))));
-      if (!o.compact) out.push(h("p.small.muted", { style: { margin: "-2px 0 8px" } }, "Des repères pour démarrer. Scanne ton produit pour remplacer la moyenne par ta vraie étiquette."));
+      if (!o.compact) out.push(h("p.small.muted", { style: { margin: "-2px 0 8px" } }, T.w("Des repères pour démarrer. Scanne ton produit pour remplacer la moyenne par ta vraie étiquette.", "Des repères pour démarrer. Saisis les valeurs de ton produit pour remplacer la moyenne.")));
       out.push(h("div.bloc", base.map((f) => foodRow(f, onclick))));
     }
     if (!mine.length && !base.length) {
-      out.push(h("div.empty", { style: { marginTop: "16px" } }, h("b", "Aucun aliment trouvé" + (q ? " pour « " + q.trim() + " »." : ".")), " Tu peux le créer en photographiant son étiquette.",
-        h("div", { style: { marginTop: "12px" } }, h("button.btn.sec", { type: "button", onclick: () => o.oncreate && o.oncreate(q.trim()) }, T.icon("camera", 20), q && q.trim() ? "Créer « " + q.trim() + " »" : "Scanner un aliment"))));
+      out.push(h("div.empty", { style: { marginTop: "16px" } }, h("b", "Aucun aliment trouvé" + (q ? " pour « " + q.trim() + " »." : ".")), T.w(" Tu peux le créer en photographiant son étiquette.", " Tu peux le créer avec les valeurs du paquet."),
+        h("div", { style: { marginTop: "12px" } }, h("button.btn.sec", { type: "button", onclick: () => o.oncreate && o.oncreate(q.trim()) }, T.icon(T.w("camera", "plus"), 20), q && q.trim() ? "Créer « " + q.trim() + " »" : T.w("Scanner un aliment", "Nouvel aliment")))));
     }
     return out;
   }
@@ -107,8 +107,8 @@
   T.views.aliments = {
     top() {
       const n = Object.keys(S.foods).length;
-      return T.topbar("Garde-manger", n ? n + " " + T.plural(n, "aliment rangé", "aliments rangés") : "Scanne une fois, garde pour de bon", [
-        T.ibtn("camera", "Scanner un aliment", () => T.openScan({}), ".ring"),
+      return T.topbar("Garde-manger", n ? n + " " + T.plural(n, "aliment rangé", "aliments rangés") : T.w("Scanne une fois, garde pour de bon", "Saisis une fois, garde pour de bon"), [
+        T.ibtn(T.w("camera", "plus"), T.w("Scanner un aliment", "Nouvel aliment"), () => T.openScan({}), ".ring"),
       ]);
     },
     render(el) {
@@ -119,8 +119,8 @@
       };
       const input = h("input.input", { id: "food-q", type: "text", enterkeyhint: "search", placeholder: "Chercher un aliment", value: UI.q, autocomplete: "off", "aria-label": "Chercher un aliment", oninput: () => { UI.q = input.value; repaint(); } });
       if (!Object.keys(S.foods).length && !UI.q && !UI.famFilter) {
-        el.appendChild(h("div.empty", { style: { margin: "8px 0 16px" } }, h("b", "Ton garde-manger attend ton premier aliment."), " Photographie le tableau nutritionnel au dos du paquet, donne-lui un nom, et tu n'auras plus jamais à le rescanner.",
-          h("div", { style: { marginTop: "12px" } }, h("button.btn", { type: "button", onclick: () => T.openScan({}) }, T.icon("camera", 20), "Scanner un aliment"))));
+        el.appendChild(h("div.empty", { style: { margin: "8px 0 16px" } }, h("b", "Ton garde-manger attend ton premier aliment."), T.w(" Photographie le tableau nutritionnel au dos du paquet, donne-lui un nom, et tu n'auras plus jamais à le rescanner.", " Recopie les valeurs au dos du paquet, donne-lui un nom, et tu n'auras plus jamais à les ressaisir."),
+          h("div", { style: { marginTop: "12px" } }, h("button.btn", { type: "button", onclick: () => T.openScan({}) }, T.icon(T.w("camera", "plus"), 20), T.w("Scanner un aliment", "Nouvel aliment")))));
       }
       /* le dernier aliment rangé, en fiche : on le voit tant qu'on ne cherche rien */
       const last = h("div");
@@ -177,7 +177,7 @@
               }
             } }, T.icon("trash", 20), "Supprimer"),
             h("button.btn.sec", { type: "button", onclick: () => { api.close(); T.openScan({ edit: food }); } }, T.icon("pencil", 20), "Modifier"))
-            : h("button.btn.sec", { type: "button", onclick: () => { api.close(); T.openScan({ name: food.name, fam: food.fam, replaces: food.id }); } }, T.icon("camera", 20), "Remplacer par mon étiquette")));
+            : h("button.btn.sec", { type: "button", onclick: () => { api.close(); T.openScan({ name: food.name, fam: food.fam, replaces: food.id }); } }, T.icon(T.w("camera", "pencil"), 20), T.w("Remplacer par mon étiquette", "Remplacer par mes valeurs"))));
       },
       footer: (el, a) => {
         el.appendChild(h("button.btn", { type: "button", onclick: () => { a.close(); T.openAddFood(food, UI.route === "jour" ? UI.date : T.today()); } }, "Ajouter à ma journée"));
@@ -204,7 +204,7 @@
         el.appendChild(h("div.stack",
           h("div.searchbox", T.icon("search", 18), input),
           T.FamChips({ value: fam, all: true, scroll: true, short: true, optional: true, onchange: (v) => { fam = v; paint(); } }),
-          h("button.btn.sec", { type: "button", onclick: () => create(q.trim()) }, T.icon("camera", 20), "Scanner un nouvel aliment")));
+          h("button.btn.sec", { type: "button", onclick: () => create(q.trim()) }, T.icon(T.w("camera", "plus"), 20), T.w("Scanner un nouvel aliment", "Créer un nouvel aliment"))));
         el.appendChild(list);
         paint();
       },
@@ -221,7 +221,7 @@
     let ctl = null;
     let src = ed ? ed.src : "manuel";
     T.sheet({
-      title: ed ? "Modifier l'aliment" : o.replaces ? "Mon étiquette" : "Nouvel aliment",
+      title: ed ? "Modifier l'aliment" : o.replaces ? T.w("Mon étiquette", "Mes valeurs") : "Nouvel aliment",
       full: true,
       onclose: () => { ctl && ctl.abort(); photoUrl && URL.revokeObjectURL(photoUrl); },
       body: (el, api) => {
@@ -317,6 +317,8 @@
           check();
           show(h("div.stack.lg",
             msg ? T.Note("alert", msg) : null,
+            /* hors de Claude, on arrive directement ici : un mot pour dire quoi recopier */
+            !T.inClaude() && !ed ? h("p.muted", o.replaces ? "Recopie les valeurs de ton produit : elles remplaceront la moyenne partout dans l'appli." : "Recopie les valeurs du tableau nutritionnel au dos du paquet.") : null,
             photoUrl ? h("img.photo", { src: photoUrl, alt: "Ta photo de l'étiquette" }) : null,
             read ? T.Note("check", "Valeurs lues sur ta photo. Compare-les au paquet avant de ranger.") : null,
             T.Field("Nom de l'aliment", name),
@@ -353,7 +355,8 @@
           } }, ed ? "Enregistrer" : "Ranger dans le garde-manger"));
         }
 
-        if (ed || o.manual) stepForm();
+        /* le choix « photo ou saisie » n'a de sens que dans Claude ; ailleurs, la saisie à la main est la seule voie */
+        if (ed || o.manual || !T.inClaude()) stepForm();
         else stepChoose();
       },
       footer: () => {},

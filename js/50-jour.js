@@ -62,7 +62,7 @@
           return done ? h("div.row.done", ...kids) : h("button.row", { type: "button", onclick: fn }, ...kids);
         };
         el.appendChild(T.Section("Pour démarrer", h("button.link", { type: "button", onclick: () => T.Store.saveCore({ startDone: true }) }, "Masquer"), h("div.bloc",
-          step(st.scan, "Scanner un premier aliment", "Une photo de l'étiquette, un nom, c'est rangé", () => T.openScan({})),
+          step(st.scan, T.w("Scanner un premier aliment", "Ranger un premier aliment"), T.w("Une photo de l'étiquette, un nom, c'est rangé", "Les valeurs du paquet, un nom, c'est rangé"), () => T.openScan({})),
           step(st.quiz, "Composer ton plan de la semaine", "Sept questions, puis des recettes à ta mesure", () => (S.core.meal ? T.go("plan") : T.openMealQuiz())),
           step(st.prep, "Enregistrer une première préparation", "Tu pèses une fois, l'appli divise en portions", () => T.go("plan")))));
       }
@@ -289,7 +289,7 @@
           h("div", h("div.h3", { style: { marginBottom: "6px" } }, "Pour une part"),
             h("div.bloc", calc.items.map((i) => h("div.row", { style: { minHeight: "48px" } }, T.Tile(i.food.fam, "sm"), h("span.grow.name", i.food.name), h("span.val", T.qty(i.grams, i.food.unit)))))),
           snack.steps ? h("div", h("div.h3", "Préparation"), h("ol.steps", snack.steps.map((s) => h("li", s)))) : null,
-          T.Note("info", "Calories calculées avec des valeurs moyennes, ou avec tes étiquettes quand tu as scanné l'aliment.")));
+          T.Note("info", T.w("Calories calculées avec des valeurs moyennes, ou avec tes étiquettes quand tu as scanné l'aliment.", "Calories calculées avec des valeurs moyennes, ou avec tes propres valeurs quand tu as rangé l'aliment."))));
       },
       footer: (el, api) => {
         const favBtn = h("button.btn.line", { type: "button", "aria-pressed": String(fav()), onclick: () => {

@@ -62,7 +62,7 @@ b { font-weight: 600; }
 /* sur ordinateur, une barre de défilement fine et pâle plutôt que la barre grise du système */
 #view, .sheet-b, .onb-b { scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent; }
 /* Les onglets débordent un peu dans la marge pour que les cinq mots tiennent ; le filet, lui, reste aligné sur le contenu */
-.tabs { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 calc(var(--pad) - 14px); padding-bottom: env(safe-area-inset-bottom); }
+.tabs { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 calc(var(--pad) - 14px); padding-bottom: env(safe-area-inset-bottom); }
 .tabs::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; border-top: 1px solid var(--line); }
 .tab { height: 56px; border: 0; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
 .tab i { width: 6px; height: 6px; border-radius: 50%; }

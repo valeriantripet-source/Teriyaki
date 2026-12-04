@@ -8,8 +8,7 @@ Appli web pour téléphone, utilisable sur ordinateur. Aucune installation, aucu
 
 - **Jour** : le cercle du jour et les calories restantes, la jauge de protéines, les portions prêtes à cocher en un geste, la répartition par famille d'aliments, le journal par repas, des idées de collation qui rentrent dans ce qu'il reste.
 - **Plan** : un questionnaire en sept questions, des recettes de meal prep ajustées aux calories visées par portion, la liste de courses, l'écran de préparation où l'on corrige les grammes réellement pesés.
-- **Scanner** : ajouter un aliment avec ses valeurs pour 100 g ou 100 ml.
-- **Aliments** : le garde-manger, avec 97 aliments en valeurs moyennes pour démarrer.
+- **Aliments** : le garde-manger, avec 97 aliments en valeurs moyennes pour démarrer. On y ajoute ses propres aliments en recopiant les valeurs du paquet, pour 100 g ou 100 ml.
 - **Médailles** : 13 médailles qui récompensent la régularité et l'équilibre.
 - **Réglages** : budget de calories et de protéines, export et import d'une sauvegarde.
 
@@ -20,10 +19,12 @@ Le même code tourne aux deux endroits, mais pas avec les mêmes possibilités.
 | | Dans Claude (artefact) | Hors de Claude (ce dépôt, GitHub Pages) |
 |---|---|---|
 | Données | Espace privé côté Claude, synchronisé entre appareils | Dans le navigateur de l'appareil, sans synchronisation |
-| Lecture d'une étiquette en photo | Oui, par Claude | Non : les valeurs se saisissent à la main |
+| Scanner (photo d'une étiquette, lue par Claude) | Oui, avec son onglet | Absent : pas d'onglet Scanner, les valeurs se saisissent à la main |
 | Autres idées de recettes par Claude | Oui | Non |
 | Export d'une sauvegarde | Fichier | Copie dans le presse-papiers |
 | Tout le reste | Oui | Oui |
+
+Le code repère tout seul où il tourne (`T.inClaude()` dans `js/00-util.js`) et retire le scanner quand Claude n'est pas là.
 
 Hors de Claude, les données vivent uniquement dans le navigateur : vider ses données de navigation les efface. L'export des Réglages sert de sauvegarde.
 
@@ -55,7 +56,7 @@ js/20-store.js      enregistrement des données (Claude ou navigateur)
 js/30-logic.js      calculs : budget, totaux, propositions, médailles
 js/40-ui.js         composants partagés, feuilles, navigation
 js/50-jour.js       écran Jour
-js/51-aliments.js   garde-manger et scan
+js/51-aliments.js   garde-manger, création d'un aliment (et scan, dans Claude)
 js/52-plan.js       plan de la semaine et préparation
 js/53-reste.js      médailles, réglages, premier lancement
 js/90-main.js       démarrage

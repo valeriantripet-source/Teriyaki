@@ -189,7 +189,7 @@
         h("div.onb-b", dots,
           h("div.rowx", { style: { marginTop: "26px", gap: "14px" } }, T.Hanko(), h("div.brand", "Teriyaki")),
           h("h1", "Compter sans y passer la soirée"),
-          h("p", { style: { fontSize: "16px" } }, "Tu scannes une étiquette une fois, tu pèses en cuisinant, et une portion se coche en un geste."),
+          h("p", { style: { fontSize: "16px" } }, T.w("Tu scannes une étiquette une fois, tu pèses en cuisinant, et une portion se coche en un geste.", "Tu ranges un aliment une fois, tu pèses en cuisinant, et une portion se coche en un geste.")),
           h("h2.h2", "Neuf familles d'aliments"),
           h("p.muted", { style: { marginTop: "6px" } }, "Chaque aliment est rangé dans une famille. Son pictogramme l'accompagne partout, et te montre d'un coup d'œil de quoi ta journée est faite."),
           T.FamList()),

@@ -7,6 +7,12 @@
   const fromHash = location.hash.slice(1);
   if (["jour", "plan", "aliments", "medailles", "profil"].includes(fromHash)) UI.route = fromHash;
 
+  /* Hors de Claude, pas de scanner : la médaille du premier aliment change de nom et de pictogramme */
+  if (!T.inClaude()) {
+    const m = T.MEDALS.find((x) => x.id === "premier-scan");
+    if (m) { m.nom = "Premier aliment"; m.glyph = "jar"; }
+  }
+
   T.render(); /* écran d'attente */
   T.Store.init().then(() => {
     T.onChange(() => T.refresh());

@@ -156,6 +156,12 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   };
   T.dateShort = (s) => dfShort.format(T.parseDate(s));
+  /* L'appli tourne-t-elle dans Claude ? La lecture d'une étiquette en photo n'existe que là.
+     Hors de Claude (GitHub Pages), il n'y a pas de scanner du tout : on saisit les valeurs à la main. */
+  T.inClaude = () => !!(window.claude && typeof window.claude.use === "function");
+  /* Un texte ou une valeur selon le cas : avec scanner (dans Claude), sans scanner (ailleurs) */
+  T.w = (avec, sans) => (T.inClaude() ? avec : sans);
+
   /* Pour l'en-tête d'un jour passé : le jour de la semaine en titre, la date dessous */
   const dfWeek = new Intl.DateTimeFormat("fr-CH", { weekday: "long" });
   const dfDay = new Intl.DateTimeFormat("fr-CH", { day: "numeric", month: "long" });

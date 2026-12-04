@@ -279,7 +279,8 @@
     const top = h("header.top");
     const banner = h("div.banner", { hidden: true });
     const view = h("main#view", { tabindex: "-1" });
-    const tabs = h("nav.tabs", { "aria-label": "Navigation principale" }, TABS.map(([id, lab]) => {
+    /* l'onglet Scanner n'existe que dans Claude, seul endroit où une photo peut être lue */
+    const tabs = h("nav.tabs", { "aria-label": "Navigation principale" }, TABS.filter(([id]) => id !== "scan" || T.inClaude()).map(([id, lab]) => {
       /* des mots, pas d'icônes : un point rouge marque l'onglet où l'on est */
       const b = h("button.tab", { type: "button", onclick: () => (id === "scan" ? T.openScan({}) : T.go(id)) }, h("i", { "aria-hidden": "true" }), h("span", lab));
       b._id = id;

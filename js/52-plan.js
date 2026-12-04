@@ -250,7 +250,7 @@
             listEl.appendChild(h("div.ing", T.Tile(r.food.fam, "sm"),
               h("button.ing-b", { type: "button", "aria-label": r.food.name + ", options", onclick: () => rowOptions(r) },
                 h("span.name", r.food.name, T.icon("down", 14)),
-                h("span.meta", kc, h("span", est ? "valeur moyenne" : "ton étiquette"))),
+                h("span.meta", kc, h("span", est ? "valeur moyenne" : T.w("ton étiquette", "tes valeurs")))),
               ni));
           }
         };
@@ -261,8 +261,8 @@
             body: (b, a2) => {
               const swap = (f) => { r.food = f; paintRows(); paintTotal(); };
               b.appendChild(h("div.stack",
-                h("p.muted", "Pour 100 " + (r.food.unit || "g") + " : " + T.n0(r.food.kcal) + " kcal et " + T.gram(r.food.p) + " g de protéines" + (r.food.src === "base" || r.food.src === "estime" ? ", valeur moyenne." : ", lu sur ton étiquette.")),
-                r.food.src === "base" ? h("button.btn", { type: "button", onclick: () => { a2.close(); T.openScan({ name: r.food.name, fam: r.food.fam, replaces: r.food.id, onsaved: swap }); } }, T.icon("camera", 20), "Scanner mon produit") : null,
+                h("p.muted", "Pour 100 " + (r.food.unit || "g") + " : " + T.n0(r.food.kcal) + " kcal et " + T.gram(r.food.p) + " g de protéines" + (r.food.src === "base" || r.food.src === "estime" ? ", valeur moyenne." : T.w(", lu sur ton étiquette.", ", valeurs saisies par toi."))),
+                r.food.src === "base" ? h("button.btn", { type: "button", onclick: () => { a2.close(); T.openScan({ name: r.food.name, fam: r.food.fam, replaces: r.food.id, onsaved: swap }); } }, T.icon(T.w("camera", "pencil"), 20), T.w("Scanner mon produit", "Saisir les valeurs de mon produit")) : null,
                 h("button.btn.sec", { type: "button", onclick: () => { a2.close(); T.openPicker({ title: "Remplacer " + r.food.name, onpick: swap }); } }, T.icon("swap", 20), "Prendre un autre aliment"),
                 h("button.btn.line", { type: "button", onclick: () => { a2.close(); rows = rows.filter((x) => x !== r); paintRows(); paintTotal(); } }, T.icon("trash", 20), "Retirer de la préparation")));
             },
